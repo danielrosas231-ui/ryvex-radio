@@ -1,40 +1,193 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RYVEX RADIO</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RYVEX RADIO | En vivo</title>
+
 <style>
-* { box-sizing: border-box; }
-body { margin: 0; background: #101014; color: white; font-family: Arial, sans-serif; text-align: center; }
-header { padding: 35px 15px; border-bottom: 1px solid #292930; }
-h1 { font-size: 38px; letter-spacing: 5px; margin: 0; }
-header p { color: #999; }
-main { max-width: 600px; margin: 65px auto; padding: 20px; }
-.status { color: #ff7777; letter-spacing: 2px; }
-.player { background: #1c1c24; padding: 30px 20px; border-radius: 15px; margin-top: 25px; }
-audio { width: 100%; margin-top: 20px; }
-footer { color: #777; padding: 30px; }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #08090e;
+  color: white;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+}
+
+header {
+  padding: 25px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #22232d;
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+.logo span {
+  color: #ff6a00;
+}
+
+.live {
+  color: #ff4c55;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.hero {
+  text-align: center;
+  padding: 85px 20px 50px;
+  background:
+    radial-gradient(ellipse at 50% 20%, #292044 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 70%, #47200e 0%, transparent 45%);
+}
+
+.tag {
+  color: #ff8a35;
+  letter-spacing: 5px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+h1 {
+  font-size: clamp(48px, 10vw, 95px);
+  margin: 20px 0;
+  font-weight: 900;
+  letter-spacing: -4px;
+}
+
+h1 span {
+  color: #ff6a00;
+}
+
+.subtitle {
+  color: #aaaab8;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.player {
+  max-width: 650px;
+  margin: 40px auto;
+  padding: 35px 25px;
+  background: linear-gradient(145deg, #191a27, #101117);
+  border: 1px solid #34313e;
+  border-radius: 22px;
+  box-shadow: 0 0 45px #ff6a001c;
+}
+
+.onair {
+  color: #ff5b55;
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+
+.player h2 {
+  margin: 18px 0 10px;
+  font-size: 26px;
+}
+
+.player p {
+  color: #999aaa;
+  margin-bottom: 25px;
+}
+
+.visualizer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  height: 55px;
+  margin-bottom: 25px;
+}
+
+.visualizer i {
+  display: block;
+  width: 5px;
+  border-radius: 8px;
+  background: linear-gradient(#ff9b42, #ff3d36);
+  animation: pulse 0.8s infinite alternate;
+}
+
+.visualizer i:nth-child(3n) { animation-delay: .3s; }
+.visualizer i:nth-child(2n) { animation-delay: .5s; }
+
+@keyframes pulse {
+  from { height: 10px; }
+  to { height: 48px; }
+}
+
+.embed {
+  width: 100%;
+  min-height: 90px;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.embed iframe {
+  width: 100%;
+  max-width: 100%;
+  border: 0;
+}
+
+footer {
+  text-align: center;
+  padding: 35px 15px;
+  color: #777887;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
 </style>
 </head>
+
 <body>
+
 <header>
-  <h1>RYVEX RADIO</h1>
-  <p>INDEPENDENT MUSIC · UNDERGROUND</p>
+  <div class="logo">RYVEX<span> RADIO</span></div>
+  <div class="live">● EN VIVO</div>
 </header>
-<main>
-  <p class="status">● RADIO EN PREPARACIÓN</p>
-  <h2>La música independiente tiene su espacio.</h2>
-  <p>Descubre nuevos sonidos y artistas.</p>
-  <section class="player">
-    <h3>ESCUCHA EN VIVO</h3>
-    <p>RYVEX RADIO · PRÓXIMAMENTE</p>
-<div data-type="newStreamPlayer" data-publicToken="1977a454-de29-4916-a4ba-343c8ac1df4c" data-theme="dark" data-color="e81e4d" data-channelId="a3703010-7ef8-417f-80fd-533b400e0ed9" data-rendered="false" class="cstrEmbed"><a href="https://www.caster.fm">Shoutcast Hosting</a> <a href="https://www.caster.fm">Stream Hosting</a> <a href="https://www.caster.fm">Radio Server Hosting</a></div><script src="//cdn.cloud.caster.fm//widgets/embed.js"></script>    <p>El reproductor se activará cuando conectemos la transmisión.</p>
-  </section>
-</main>
+
+<section class="hero">
+  <div class="tag">THE SOUND OF A NEW GENERATION</div>
+  <h1>RYVEX <span>RADIO</span></h1>
+  <p class="subtitle">
+    Música sin fronteras.<br>
+    Descubre nuevos sonidos. Vive la música.
+  </p>
+
+  <div class="player">
+    <div class="onair">● TRANSMITIENDO EN DIRECTO</div>
+    <h2>Estás escuchando</h2>
+    <p>RYVEX RADIO · Música 24/7 cuando la emisión esté activa</p>
+
+    <div class="visualizer">
+      <i></i><i></i><i></i><i></i><i></i>
+      <i></i><i></i><i></i><i></i><i></i>
+      <i></i><i></i><i></i><i></i><i></i>
+      <i></i><i></i><i></i><i></i><i></i>
+    </div>
+
+    <div class="embed">
+      <div data-type="newStreamPlayer" data-publicToken="1977a454-de29-4916-a4ba-343c8ac1df4c" data-theme="light" data-color="e81e4d" data-channelId="" data-rendered="false" class="cstrEmbed"><a href="https://www.caster.fm">Shoutcast Hosting</a> <a href="https://www.caster.fm">Stream Hosting</a> <a href="https://www.caster.fm">Radio Server Hosting</a></div><script src="//cdn.cloud.caster.fm//widgets/embed.js"></script>
+    </div>
+  </div>
+</section>
+
 <footer>
-  RYVEX RADIO © 2026
-  <p>Una plataforma para la música independiente.</p>
+  © 2026 RYVEX RADIO · TODOS LOS DERECHOS RESERVADOS
 </footer>
+
 </body>
 </html>
